@@ -102,6 +102,7 @@ a:focus-visible, button:focus-visible { outline: 1px solid currentColor; outline
 .btn::after { content: '↗'; font-family: var(--sans); font-size: 15px; }
 .btn:hover { color: var(--paper); }
 .dark .btn:hover { color: var(--night); }
+.wa { color: #25d366; }
 .btn[aria-disabled='true'] { opacity: .45; cursor: default; }
 .btn[aria-disabled='true']::after { content: ''; }
 .btn[aria-disabled='true']:hover { background: transparent; color: inherit; }

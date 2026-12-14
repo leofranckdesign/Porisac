@@ -23,7 +23,7 @@ const invite = selected.whatsappInvite;
         )}
         <div data-reveal style="--d:2">
           {invite
-            ? <a class="btn" href={invite} target="_blank" rel="noopener">Entrar no grupo VIP</a>
+            ? <a class="btn sel-vip" href={invite} target="_blank" rel="noopener"><span class="sel-vip-t"><svg class="wa" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.1 7.9c.3-.4.8-.4 1.1-.1l1 1.1c.3.3.3.7.1 1l-.5.6c.5 1.1 1.4 2 2.5 2.5l.6-.5c.3-.2.7-.2 1 .1l1.1 1c.3.3.3.8-.1 1.1-.8.7-2 .8-3 .3a8.4 8.4 0 0 1-3.9-3.9c-.5-1-.4-2.2.1-3.2Z" fill="currentColor"/></svg>Entrar no grupo VIP</span></a>
             : <span class="btn" aria-disabled="true">Convite em breve</span>}
         </div>
         <p class="label mute" data-reveal style="--d:3">Grupo no WhatsApp</p>
@@ -48,6 +48,14 @@ const invite = selected.whatsappInvite;
   .sel-b { grid-column: 8 / span 2; grid-row: 2; aspect-ratio: 3 / 4; align-self: end; }
   .sel-c { grid-column: 10 / span 2; grid-row: 2; aspect-ratio: 3 / 4; align-self: end; }
   .sel-d { grid-column: 12 / span 1; grid-row: 2; aspect-ratio: 1 / 2; align-self: end; }
+  /* hover de colorir mais rápido nesta seção */
+  #curadoria .bw.zoom :global(img) { transition: transform 1.8s cubic-bezier(.2,.7,.2,1) calc(var(--d, 0) * 110ms), filter .3s ease 0s; }
+  .sel-vip { min-width: 280px; }
+  .sel-vip-t { display: inline-flex; align-items: center; gap: 10px; }
+  .sel-vip-t :global(.wa) { flex: none; }
+  .sel-vip::after { animation: sel-pulse 1.8s ease-in-out infinite; }
+  @keyframes sel-pulse { 50% { opacity: .25; } }
+  @media (prefers-reduced-motion: reduce) { .sel-vip::after { animation: none; } }
   @media (hover: none) { .sel-tx .label.mute { display: none; } }
   @media (max-width: 760px) {
     .sel-tx { grid-column: 1 / -1; grid-row: 1; margin-bottom: 24px; }
