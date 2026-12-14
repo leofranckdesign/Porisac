@@ -56,7 +56,8 @@ const invite = selected.whatsappInvite;
   @keyframes sel-pulse { 50% { opacity: .25; } }
   @media (prefers-reduced-motion: reduce) { .sel-vip::after { animation: none; } }
   @media (max-width: 760px) {
-    .sel-tx { grid-column: 1 / -1; grid-row: 1; margin-bottom: 24px; }
+    .sel-tx { grid-column: 1 / -1; grid-row: 1; margin-bottom: 24px; justify-items: stretch; }
+    .sel-vip { width: 100%; }
     .sel-a { grid-column: 1 / -1; grid-row: 2; aspect-ratio: 4 / 5; }
     .sel-b { grid-column: 1 / span 6; grid-row: 3; }
     .sel-c { grid-column: 7 / span 6; grid-row: 3; }

@@ -18,10 +18,14 @@ const loops: Loop[] = [];
 
 function registerReel() {
   const mobile = window.matchMedia('(max-width: 900px)').matches;
+  const axis = mobile ? 'x' : 'y';
+  // só recomeça do zero se trocar de layout (horizontal no celular, vertical no desktop);
+  // assim o carrossel continua de onde estava quando a barra do navegador do celular aparece ou some
+  if (loops.length && loops[0].axis === axis) return;
   loops.length = 0;
   document.querySelectorAll<HTMLElement>('.reel-track').forEach((el, i) => {
     el.style.transform = '';
-    loops.push({ el, axis: mobile ? 'x' : 'y', dir: i % 2 ? 1 : -1, base: mobile ? 0.45 : 0.35, pos: 0, react: 0.6 });
+    loops.push({ el, axis, dir: i % 2 ? 1 : -1, base: mobile ? 0.45 : 0.35, pos: 0, react: 0.6 });
   });
 }
 
@@ -88,6 +92,8 @@ function frame() {
   colorize();
   const max = document.documentElement.scrollHeight - window.innerHeight;
   if (bar) bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+  // o "elástico" do fim da página no celular mostra o fundo do html: escuro perto do rodapé, claro no resto
+  root.classList.toggle('at-end', y > max * 0.5);
   if (header && !document.body.classList.contains('menu-open')) {
     // some ao descer, volta só quando a pessoa rola para cima (no topo da página fica sempre visível)
     if (y < 80) header.classList.remove('hd-hidden');
@@ -239,7 +245,14 @@ function tilt() {
 root.classList.add('motion-ready');
 registerReel();
 let rT = 0;
-addEventListener('resize', () => { clearTimeout(rT); rT = window.setTimeout(registerReel, 200); });
+let lastW = window.innerWidth;
+addEventListener('resize', () => {
+  // no celular, rolar faz a barra de endereço aparecer/sumir e dispara resize só na altura: ignora
+  if (window.innerWidth === lastW) return;
+  lastW = window.innerWidth;
+  clearTimeout(rT);
+  rT = window.setTimeout(registerReel, 200);
+});
 requestAnimationFrame(frame);
 requestAnimationFrame(() => root.classList.add('loaded'));
 if (!reduce && finePointer) { cursor(); magnetic(); vinylFollower(); tilt(); }

@@ -31,9 +31,13 @@ const ig = await getInstagram(9);
 </div>
 
 <style>
+  .ig-head > div { min-width: 0; }
+  .ig-head .btn { flex: none; white-space: nowrap; }
+  @media (max-width: 760px) { .ig-head .btn { gap: 12px; padding: 0 14px; min-height: 44px; } }
   .ig { margin-top: clamp(72px, 10vw, 136px); scroll-margin-top: 72px; }
-  .ig-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 28px; border-top: 1px solid var(--line); padding-top: 16px; }
+  .ig-head { display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 28px; border-top: 1px solid var(--line); padding-top: 16px; }
   .stat { margin: 6px 0 0; font: 300 clamp(40px, 5vw, 72px)/1 var(--sans); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  @media (max-width: 420px) { .stat { font-size: 34px; } }
   .stat-u { font: 400 .42em/1 var(--serif); font-style: italic; letter-spacing: 0; }
   .ig-grid { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; }
   .ig-post { position: relative; display: block; }
