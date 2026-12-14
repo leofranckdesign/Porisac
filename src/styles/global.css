@@ -59,6 +59,8 @@ a:focus-visible, button:focus-visible { outline: 1px solid currentColor; outline
   letter-spacing: -.045em;
   margin: 0;
 }
+/* celular: títulos de seção maiores */
+@media (max-width: 760px) { .h-display { font-size: min(15vw, 72px); } }
 .h-display b { font-weight: 650; }
 .h-display em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.02em; }
 
