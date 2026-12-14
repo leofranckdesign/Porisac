@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import { social } from '../content/site';
+import { getInstagram, compact } from '../lib/social';
+
+const ig = await getInstagram(9);
+---
+<div class="net ig" id="instagram">
+  <div class="wrap ig-head" data-reveal>
+    <div>
+      <p class="label">Instagram · {social.instagram.handle}</p>
+      <p class="stat"><span data-count={ig.followers}>{compact(ig.followers)}</span> <span class="stat-u">seguidores</span></p>
+    </div>
+    <a class="btn" href={social.instagram.url} target="_blank" rel="noopener">Seguir no Instagram</a>
+  </div>
+  <div class="wrap">
+    <div class="ig-grid">
+      {ig.items.map((p, i) => (
+        <a class="ig-post" href={p.url} target="_blank" rel="noopener" data-cursor="Abrir" data-reveal="img" style={`--d:${i % 6}`}>
+          <div class="ph zoom">
+            {typeof p.thumb === 'string'
+              ? <img src={p.thumb} alt={p.caption || 'Post de Isac Torres no Instagram'} loading="lazy" decoding="async" />
+              : <Image src={p.thumb} alt={p.caption || 'Post de Isac Torres no Instagram'} widths={[240, 400]} sizes="(max-width: 760px) 33vw, 11vw" />}
+          </div>
+          {p.isVideo && <span class="ig-reel label" aria-label="Reel">▶</span>}
+          <span class="ig-cap">{p.caption || 'Ver post'}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  .ig { margin-top: clamp(72px, 10vw, 136px); scroll-margin-top: 72px; }
+  .ig-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 28px; border-top: 1px solid var(--line); padding-top: 16px; }
+  .stat { margin: 6px 0 0; font: 300 clamp(40px, 5vw, 72px)/1 var(--sans); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .stat-u { font: 400 .42em/1 var(--serif); font-style: italic; letter-spacing: 0; }
+  .ig-grid { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; }
+  .ig-post { position: relative; display: block; }
+  .ig-post .ph { aspect-ratio: 3 / 4; }
+  .ig-reel { position: absolute; top: 8px; right: 8px; color: #fff; font-size: 10px; text-shadow: 0 1px 4px rgba(0,0,0,.5); z-index: 1; }
+  .ig-cap {
+    position: absolute; inset: auto 0 0; padding: 28px 10px 10px; color: #fff; font-size: 12.5px; line-height: 1.3; z-index: 1;
+    background: linear-gradient(transparent, rgba(0,0,0,.72)); opacity: 0; transform: translateY(8px);
+    transition: opacity .35s, transform .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .ig-post:hover .ig-cap, .ig-post:focus-visible .ig-cap { opacity: 1; transform: none; }
+  @media (max-width: 1100px) { .ig-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } .ig-post:nth-child(n+7) { display: none; } }
+  @media (max-width: 600px) { .ig-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ig-post:nth-child(n+7) { display: block; } }
+</style>

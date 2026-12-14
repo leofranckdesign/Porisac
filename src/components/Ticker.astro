@@ -1,0 +1,29 @@
+---
+import { social, site } from '../content/site';
+// Faixa preta fixa logo abaixo do topo: curadoria, redes e assinatura.
+---
+<div class="strip dark">
+  <div class="wrap strip-in label">
+    <a class="plus u" href="#curadoria">Curadoria</a>
+    <span class="strip-c">
+      <a class="u" href={social.youtube.url} target="_blank" rel="noopener">YouTube</a>
+      <span class="dot">·</span>
+      <a class="u" href={social.tiktok.url} target="_blank" rel="noopener">TikTok</a>
+      <span class="dot">·</span>
+      <a class="u" href={social.instagram.url} target="_blank" rel="noopener">Instagram</a>
+    </span>
+    <span class="strip-r">{site.name} © {site.year}</span>
+  </div>
+</div>
+<style>
+  .strip { border-block: 1px solid var(--night-line); }
+  .strip-in { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding-block: 16px; }
+  .strip-c { display: flex; gap: 10px; }
+  .strip-r { text-align: right; }
+  .dot { color: #6b6762; }
+  .plus::after { content: ' +'; }
+  @media (max-width: 600px) {
+    .strip-in { grid-template-columns: 1fr 1fr; row-gap: 12px; }
+    .strip-c { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; }
+  }
+</style>

@@ -1,0 +1,87 @@
+---
+import { selected } from '../content/site';
+// sem link de convite ainda: o botão leva até a seção da curadoria
+const vip = selected.whatsappInvite ?? '#curadoria';
+const vipExt = !!selected.whatsappInvite;
+const links = [
+  { href: '#sobre', label: 'Sobre' },
+  { href: '#curadoria', label: 'Curadoria' },
+  { href: '#vinis', label: 'Vinis' },
+  { href: '#conteudo', label: 'Conteúdo' },
+  { href: '#parcerias', label: 'Parcerias' },
+];
+---
+<header class="hd">
+  <a href="#top" class="label hd-mark u">Isactorres®</a>
+  <div class="hd-r">
+    <nav class="hd-nav" aria-label="Seções">
+      {links.map((l) => <a class="label plus u" href={l.href}>{l.label}</a>)}
+    </nav>
+    <button class="label hd-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
+
+<div id="menu" class="menu" hidden>
+  <nav aria-label="Menu">
+    {links.map((l, i) => (
+      <a href={l.href} style={`--i:${i}`}><span class="label mute">{String(i + 1).padStart(2, '0')}</span>{l.label}</a>
+    ))}
+  </nav>
+  <a class="btn menu-vip" href={vip} {...(vipExt ? { target: '_blank', rel: 'noopener' } : {})}><span class="menu-vip-t"><svg class="wa" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.1 7.9c.3-.4.8-.4 1.1-.1l1 1.1c.3.3.3.7.1 1l-.5.6c.5 1.1 1.4 2 2.5 2.5l.6-.5c.3-.2.7-.2 1 .1l1.1 1c.3.3.3.8-.1 1.1-.8.7-2 .8-3 .3a8.4 8.4 0 0 1-3.9-3.9c-.5-1-.4-2.2.1-3.2Z" fill="currentColor"/></svg>Entrar no grupo VIP</span></a>
+  <p class="label mute">ISACTORRES © 2026</p>
+</div>
+
+<style>
+  .hd {
+    position: fixed; inset: 0 0 auto; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    padding: 18px var(--m); padding-top: max(18px, env(safe-area-inset-top));
+    color: #fff; mix-blend-mode: difference;
+    transition: transform .5s cubic-bezier(.2,.7,.2,1);
+  }
+  .hd.hd-hidden { transform: translateY(-100%); }
+  .hd-r { display: flex; align-items: center; gap: clamp(16px, 2.2vw, 32px); }
+  .hd-nav { display: flex; gap: clamp(16px, 2.2vw, 32px); }
+  .menu-vip { width: 100%; margin-top: auto; }
+  .menu-vip-t { display: inline-flex; align-items: center; gap: 10px; }
+  .menu-vip::after { animation: menu-pulse 1.8s ease-in-out infinite; }
+  @keyframes menu-pulse { 50% { opacity: .25; } }
+  @media (prefers-reduced-motion: reduce) { .menu-vip::after { animation: none; } }
+  .menu { gap: 24px; }
+  .hd-menu { display: none; background: none; border: 0; color: inherit; padding: 12px 0 12px 12px; margin: -12px 0; cursor: pointer; }
+  @media (max-width: 900px) {
+    .hd-nav { display: none; }
+    .hd-menu { display: block; }
+  }
+  .menu {
+    position: fixed; inset: 0; z-index: 40; background: var(--paper);
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 96px var(--m) max(24px, env(safe-area-inset-bottom));
+  }
+  .menu[hidden] { display: none; }
+  .menu nav { display: grid; }
+  .menu:not([hidden]) nav a { animation: menu-in .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 60ms); }
+  @keyframes menu-in { from { opacity: 0; transform: translateY(40px); } }
+  .menu nav a {
+    display: flex; align-items: baseline; gap: 16px;
+    font: 300 clamp(40px, 12vw, 64px)/1.08 var(--sans); letter-spacing: -.04em;
+    border-bottom: 1px solid var(--line); padding: 6px 0;
+  }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.hd-menu');
+  const menu = document.getElementById('menu');
+  if (btn && menu) {
+    const set = (open: boolean) => {
+      menu.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? 'Fechar' : 'Menu';
+      document.body.style.overflow = open ? 'hidden' : '';
+      document.body.classList.toggle('menu-open', open);
+    };
+    btn.addEventListener('click', () => set(menu.hidden));
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) set(false); });
+  }
+</script>

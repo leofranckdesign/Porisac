@@ -1,0 +1,46 @@
+---
+import { partnerships } from '../content/site';
+---
+<section class="section dark cta" id="parcerias">
+  <div class="wrap">
+    <div class="sec-head"><span class="label">Parcerias / Contato</span><span class="label mute">05 / 05</span></div>
+    <h2 class="h-display cta-t" data-split="word">Vamos criar<br /><em>juntos.</em></h2>
+    <div class="cta-row" data-reveal>
+      <p class="cta-p">Para marcas, projetos e colaborações, escreva para:</p>
+      <div class="cta-mail">
+        <a class="cta-link" data-cursor="Escrever" href={`mailto:${partnerships.email}?subject=Parceria`}>{partnerships.email}</a>
+        <button class="btn copy" type="button" data-email={partnerships.email}>Copiar e-mail</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-t { font-size: clamp(56px, 11vw, 200px); margin-bottom: clamp(28px, 3vw, 40px); }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: clamp(28px, 3vw, 40px); }
+  .cta-p { margin: 0; white-space: nowrap; color: #d9d5cf; }
+  .cta-mail { display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; justify-content: flex-end; margin-left: auto; }
+  .cta-link { font: 400 clamp(26px, 3.6vw, 56px)/1.1 var(--serif); font-style: italic; letter-spacing: -.01em; border-bottom: 1px solid currentColor; overflow-wrap: anywhere; }
+  .cta-link { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; border: 0; transition: background-size .6s cubic-bezier(.7,0,.2,1); }
+  .cta-link:hover { background-size: 0 1px; background-position: 100% 100%; }
+  .copy::after { content: ''; }
+  @media (max-width: 760px) {
+    .cta-row { flex-direction: column; align-items: stretch; }
+    .cta-p { white-space: normal; }
+    .cta-mail { margin-left: 0; justify-content: flex-start; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.copy').forEach((b) => {
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.email ?? '');
+        b.textContent = 'Copiado';
+      } catch {
+        b.textContent = b.dataset.email ?? '';
+      }
+      setTimeout(() => (b.textContent = 'Copiar e-mail'), 2200);
+    });
+  });
+</script>

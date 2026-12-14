@@ -1,0 +1,220 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { vinyl } from '../content/site';
+
+const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/vinyl/*.jpg', { eager: true });
+const cover = (k: string) => covers[`../assets/vinyl/${k}.jpg`]?.default;
+
+const brl = (n: number) => 'R$' + n.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const off = (n: number) => Math.round(n * (100 - vinyl.coupon.percent)) / 100;
+/** Pix: 4% a menos sobre o preço já com o cupom. */
+const PIX = 4;
+const pix = (n: number) => Math.round(off(n) * (100 - PIX)) / 100;
+---
+<section class="section vinyl" id="vinis">
+  <div class="wrap">
+    <div class="sec-head"><span class="label">Seleção de vinis / {vinyl.storeName}</span><span class="label mute">03 / 05</span></div>
+
+    <div class="vn-top">
+      <h2 class="h-display" data-split="word">Seleção<br /><b>de vinis</b></h2>
+      <div class="vn-aside" data-reveal>
+        <p class="vn-note">Discos escolhidos por mim, à venda na {vinyl.storeName}. Com o meu cupom, tudo na loja sai com {vinyl.coupon.percent}% de desconto.</p>
+        <div class="vn-deal">
+          <div class="vn-ticket">
+            <div class="vn-pct">
+              <span class="vn-pct-n">{vinyl.coupon.percent}%<small>off</small></span>
+              <span class="label">Em toda a loja</span>
+            </div>
+            <div class="vn-field">
+              <label class="label" for="vn-cupom">Use o cupom</label>
+              <div class="vn-input">
+                <input id="vn-cupom" type="text" readonly value={vinyl.coupon.code} onfocus="this.select()" />
+                <button type="button" class="label" data-copy={vinyl.coupon.code} aria-label={`Copiar o cupom ${vinyl.coupon.code}`}><span data-copy-label>Copiar</span></button>
+              </div>
+            </div>
+          </div>
+          <a class="btn vn-cta" href={vinyl.selectionUrl} target="_blank" rel="noopener">Ver a seleção completa na loja</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <ul class="vn-shop">
+      {vinyl.records.map((r, i) => {
+        const pct = r.compareAt ? Math.round((1 - r.price / r.compareAt) * 100) : 0;
+        return (
+          <li class="vn-item" data-reveal style={`--d:${i % 4}`}>
+            <a href={r.url} target="_blank" rel="noopener" aria-label={`${r.title}, ${r.artist}: comprar na ${vinyl.storeName}`}>
+              <div class="vn-cover" style={`--hue:${(i * 37) % 360}`}>
+                <span class="vn-rec" aria-hidden="true"></span>
+                {cover(r.cover)
+                  ? <Image src={cover(r.cover)!} alt={`Capa de ${r.title}`} widths={[320, 369]} sizes="(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 25vw" />
+                  : <span class="vn-fallback">{r.title}</span>}
+                {pct > 0 && <span class="vn-badge label">−{pct}%</span>}
+              </div>
+              <div class="vn-name">
+                <span class="vn-t">{r.title}<span class="vn-a">{r.artist}</span></span>
+                <span class="vn-bag" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+                </span>
+              </div>
+              <div class="vn-price">
+                <s class="vn-was mute">{brl(r.compareAt ?? r.price)}</s>
+                <span class="vn-p">{brl(off(r.price))}</span>
+                <span class="vn-cp">com o cupom {vinyl.coupon.code}</span>
+                <span class="vn-pix">ou <b>{brl(pix(r.price))}</b> no Pix</span>
+              </div>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  <div class="wrap">
+    <div class="vn-bottom">
+      <p class="vn-foot label mute">Preços com o cupom aplicado, sujeitos a alteração na loja.</p>
+      <a class="btn vn-cta" href={vinyl.selectionUrl} target="_blank" rel="noopener">Ver a seleção completa na loja</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => {
+    const label = b.querySelector<HTMLElement>('[data-copy-label]');
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copy ?? ''); } catch { /* sem permissão: só mostra o código */ }
+      b.classList.add('ok');
+      if (label) label.textContent = 'Copiado';
+      setTimeout(() => { b.classList.remove('ok'); if (label) label.textContent = 'Copiar'; }, 1800);
+    });
+  });
+</script>
+
+<style>
+  .vn-top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--g); align-items: start; margin-bottom: clamp(40px, 6vw, 72px); }
+  .vn-top h2 { grid-column: 1 / span 6; margin: 0; }
+  .vn-aside { grid-column: 8 / span 5; display: grid; gap: 20px; justify-items: start; }
+  .vn-note { margin: 0; max-width: 440px; }
+
+  .vn-deal { width: 100%; max-width: 440px; display: grid; gap: 12px; }
+  /* cupom: bilhete bege com picotes */
+  .vn-ticket {
+    --beige: #e6dcc6; --cut: 10px;
+    display: grid; grid-template-columns: auto minmax(0, 1fr);
+    background: var(--beige); color: var(--ink);
+    -webkit-mask: radial-gradient(circle var(--cut) at var(--x, 160px) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+                  radial-gradient(circle var(--cut) at var(--x, 160px) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+            mask: radial-gradient(circle var(--cut) at var(--x, 160px) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+                  radial-gradient(circle var(--cut) at var(--x, 160px) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  }
+  .vn-pct {
+    width: 160px; display: grid; align-content: center; justify-items: start; gap: 6px; padding: 22px 20px;
+    border-right: 1.5px dashed rgba(14,14,14,.35);
+  }
+  .vn-pct-n { font: 500 52px/.9 var(--sans); letter-spacing: -.05em; white-space: nowrap; }
+  .vn-pct-n small { font-size: .42em; letter-spacing: -.01em; margin-left: .12em; text-transform: uppercase; }
+  .vn-pct .label { white-space: nowrap; }
+  .vn-pct .label { line-height: 1.3; }
+  .vn-field { display: grid; align-content: center; gap: 8px; padding: 20px; }
+  .vn-input {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    background: #f6f2e8; border: 1px solid rgba(14,14,14,.25); min-height: 48px;
+  }
+  .vn-input input {
+    min-width: 0; border: 0; background: transparent; color: var(--ink); padding: 0 14px;
+    font: 500 17px/1 var(--mono); letter-spacing: .14em; outline: none;
+  }
+  .vn-input button {
+    border: 0; border-left: 1px solid rgba(14,14,14,.25); background: var(--ink); color: var(--paper);
+    padding: 0 16px; cursor: pointer; transition: background .3s, color .3s;
+  }
+  .vn-input button:hover { background: #2a2927; }
+  .vn-input:has(.ok) button, .vn-input button.ok { background: #3c6b3f; }
+  .vn-input:focus-within { border-color: var(--ink); }
+  .vn-cta { width: 100%; }
+
+  /* vitrine */
+  .vn-shop {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--ink);
+  }
+  .vn-item { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .vn-item:nth-child(4n) { border-right: 0; }
+  @media (max-width: 1100px) { .vn-item:nth-child(4n) { border-right: 1px solid var(--line); } .vn-item:nth-child(3n) { border-right: 0; } }
+  @media (max-width: 760px) { .vn-item:nth-child(n) { border-right: 1px solid var(--line); } .vn-item:nth-child(2n) { border-right: 0; } }
+  .vn-item a { display: flex; flex-direction: column; height: 100%; }
+
+  .vn-cover { position: relative; aspect-ratio: 1; overflow: hidden; background: #e9e6e0; }
+  .vn-cover img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;
+    transition: transform .7s cubic-bezier(.2,.7,.2,1);
+  }
+  /* disco que sai de dentro da capa no hover */
+  .vn-rec {
+    position: absolute; z-index: 0; top: 7%; left: 7%; width: 86%; aspect-ratio: 1; border-radius: 50%;
+    background:
+      radial-gradient(circle, #e9e6e0 0 2.2%, hsl(var(--hue) 50% 52%) 2.6% 18%, #111 18.5% 20%, transparent 20.5%),
+      repeating-radial-gradient(circle, #121212 0 2px, #1c1c1c 2px 4px);
+    transition: transform .7s cubic-bezier(.2,.7,.2,1);
+  }
+  .vn-item a:hover .vn-cover img { transform: translateX(-16%) scale(.86); }
+  .vn-item a:hover .vn-rec { transform: translateX(22%) rotate(200deg); }
+
+  .vn-fallback {
+    display: flex; align-items: flex-end; position: absolute; inset: 0; z-index: 1; padding: 16px;
+    background: hsl(var(--hue) 22% 86%); font: 400 clamp(18px, 2.4vw, 34px)/1 var(--serif); overflow-wrap: anywhere;
+  }
+  .vn-badge { position: absolute; z-index: 2; top: 12px; left: 12px; background: var(--ink); color: var(--paper); padding: 6px 8px; }
+
+  .vn-name { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 56px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .vn-t { padding: 14px 16px; font: 500 15px/1.25 var(--sans); display: grid; gap: 3px; min-height: 4.2em; }
+  .vn-a { font: 400 12px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--mute); }
+  .vn-bag { display: grid; place-items: center; border-left: 1px solid var(--line); transition: background .3s, color .3s; }
+  .vn-item a:hover .vn-bag { background: var(--ink); color: var(--paper); }
+
+  .vn-price { display: grid; gap: 2px; padding: 14px 16px 18px; font: 400 14px/1.35 var(--sans); }
+  .vn-was { font-size: 12px; }
+  .vn-p { font: 500 22px/1.15 var(--sans); letter-spacing: -.01em; }
+  .vn-cp { font: 400 11px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+  .vn-pix { margin-top: 8px; color: var(--mute); font-size: 13px; }
+  .vn-pix b { font-weight: 500; color: var(--ink); }
+  .vn-bottom { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 32px; }
+  .vn-foot { margin: 0; max-width: 60ch; font-size: 10px; }
+  .vn-bottom .vn-cta { width: auto; min-width: 440px; }
+  @media (max-width: 760px) { .vn-bottom { flex-direction: column-reverse; align-items: stretch; } .vn-bottom .vn-cta { min-width: 0; width: 100%; } }
+
+  @media (max-width: 1100px) { .vn-shop { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 760px) {
+    .vn-top h2, .vn-aside { grid-column: 1 / -1; }
+    .vn-aside { justify-items: stretch; }
+    .vn-note, .vn-deal { max-width: none; width: 100%; }
+    .vn-ticket { --x: 132px; }
+    .vn-pct { width: 132px; padding: 18px 14px; }
+    .vn-pct-n { font-size: 40px; }
+    .vn-pct .label { font-size: 10px; }
+    .vn-field { padding: 16px 14px; }
+    .vn-input input { font-size: 14px; padding: 0 10px; letter-spacing: .1em; }
+    .vn-input button { padding: 0 12px; }
+    .vn-shop { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .vn-t { padding: 12px; font-size: 13px; }
+    .vn-name { grid-template-columns: minmax(0, 1fr) 40px; }
+    .vn-price { padding: 12px 12px 14px; font-size: 12px; }
+    .vn-p { font-size: 18px; }
+    .vn-cp { font-size: 9.5px; }
+    .vn-pix { font-size: 12px; }
+  }
+  @media (max-width: 380px) {
+    .vn-ticket { --x: 120px; }
+    .vn-pct { width: 120px; padding: 16px 12px; }
+    .vn-pct-n { font-size: 36px; }
+    .vn-pct .label { font-size: 9px; }
+    .vn-field { padding: 14px 10px; }
+    .vn-input input { font-size: 13px; letter-spacing: .05em; padding: 0 8px; }
+    .vn-input button { padding: 0 10px; font-size: 10px; }
+    .vn-cta { font-size: 11px; gap: 12px; padding: 0 16px; white-space: nowrap; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vn-cover img, .vn-rec { transition: none; }
+  }
+</style>

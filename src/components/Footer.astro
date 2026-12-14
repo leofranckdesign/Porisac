@@ -1,0 +1,22 @@
+---
+import { site, social, partnerships } from '../content/site';
+---
+<footer class="ft dark">
+  <div class="wrap ft-in">
+    <p class="ft-mark">Isac<em>torres</em></p>
+    <nav class="ft-links" aria-label="Redes">
+      <a class="label plus u" href={social.instagram.url} target="_blank" rel="noopener">Instagram</a>
+      <a class="label plus u" href={social.tiktok.url} target="_blank" rel="noopener">TikTok</a>
+      <a class="label plus u" href={social.youtube.url} target="_blank" rel="noopener">YouTube</a>
+      <a class="label plus u" href={`mailto:${partnerships.email}`}>E-mail</a>
+    </nav>
+    <p class="label mute">{site.name} © {site.year}</p>
+  </div>
+</footer>
+<style>
+  .ft { border-top: 1px solid var(--night-line); padding: 28px 0 max(28px, env(safe-area-inset-bottom)); }
+  .ft-in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+  .ft-mark { margin: 0; font: 400 28px/1 var(--serif); text-transform: uppercase; letter-spacing: -.02em; }
+  .ft-mark em { text-transform: none; }
+  .ft-links { display: flex; flex-wrap: wrap; gap: 24px; }
+</style>

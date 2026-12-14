@@ -1,0 +1,75 @@
+---
+import { Image } from 'astro:assets';
+import { about } from '../content/site';
+import portrait from '../assets/photos/estante-radar.jpg';
+import o1 from '../assets/photos/luffy.jpg';
+import o2 from '../assets/photos/cards-dragon-ball.jpg';
+import o3 from '../assets/photos/figurinhas.jpg';
+import o4 from '../assets/photos/vinil-azul.jpg';
+
+const objects = [
+  { src: o1, alt: 'Action figure do Luffy sobre um livro' },
+  { src: o2, alt: 'Pacotes de cards de Dragon Ball' },
+  { src: o3, alt: 'Figurinhas espalhadas sobre uma mesa' },
+  { src: o4, alt: 'Vinil azul ao lado de The Blueprint' },
+];
+---
+<section class="section about" id="sobre">
+  <div class="wrap">
+    <div class="sec-head"><span class="label">Sobre / Isac Torres</span><span class="label mute">01 / 05</span></div>
+
+    <div class="about-grid">
+      <h2 class="h-display about-title" data-split="word">Uma espécie de <b>diário</b> <em>criativo.</em></h2>
+
+      <div class="ph about-portrait zoom" data-reveal="img" data-parallax="0.06" data-cursor="Isac">
+        <Image src={portrait} alt="Isac em frente a uma estante iluminada de livros" widths={[480, 760, 1100]} sizes="(max-width: 760px) 100vw, 42vw" />
+      </div>
+
+      <div class="about-text" data-reveal>
+        {about.bio
+          ? about.bio.split('\n\n').map((p) => <p>{p}</p>)
+          : <p class="pending label mute">Texto de apresentação em produção.</p>}
+        {about.facts.length > 0 && (
+          <dl class="facts">
+            {about.facts.map((f) => (<div><dt class="label mute">{f.label}</dt><dd>{f.value}</dd></div>))}
+          </dl>
+        )}
+      </div>
+
+    </div>
+
+    <div class="objects">
+      <p class="label" data-reveal>Do arquivo</p>
+      <div class="objects-row" data-colorize>
+        {objects.map((o, i) => (
+          <div class="ph zoom" data-reveal="img" style={`--d:${i}`}><Image src={o.src} alt={o.alt} widths={[320, 560]} sizes="(max-width: 760px) 45vw, 20vw" /></div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--g); align-items: start; }
+  .about-title { grid-column: 1 / span 7; grid-row: 1; font-size: clamp(44px, 6.4vw, 108px); margin-top: clamp(32px, 7vw, 120px); }
+  .about-portrait { grid-column: 8 / span 5; overflow: hidden; grid-row: 1 / span 2; aspect-ratio: 4 / 5; }
+  .about-text { grid-column: 1 / span 5; grid-row: 2; align-self: end; max-width: 44ch; font-size: 17.5px; }
+  .about-text p { margin: 0 0 1em; max-width: 420px; font-size: 15px; line-height: 1.65; color: #85817a; }
+  .about-text p:first-child { font-size: 21px; line-height: 1.45; letter-spacing: -.01em; color: var(--ink); margin-bottom: 1.4em; }
+  .about-text p:last-child { margin-bottom: 0; }
+  .pending { border-top: 1px solid var(--line); padding-top: 12px; }
+  .facts { margin: 24px 0 0; display: grid; gap: 10px; }
+  .facts div { display: grid; grid-template-columns: 9em 1fr; border-top: 1px solid var(--line); padding-top: 10px; }
+  .facts dd { margin: 0; }
+  .objects { margin-top: clamp(72px, 10vw, 140px); }
+  .objects-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--g); margin-top: 16px; }
+  .objects-row .ph { aspect-ratio: 1; }
+  /* preto e branco; ganham cor uma por uma conforme a rolagem */
+  .objects-row :global(img) { filter: grayscale(1); transition: filter .7s cubic-bezier(.4,0,.2,1), transform 1.2s cubic-bezier(.2,.7,.2,1); }
+  .objects-row :global(.c img) { filter: grayscale(0); }
+  @media (max-width: 760px) {
+    .about-title, .about-portrait, .about-text { grid-column: 1 / -1; grid-row: auto; }
+    .about-title { margin: 0 0 8px; }
+    .objects-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
