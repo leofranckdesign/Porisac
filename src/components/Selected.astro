@@ -26,7 +26,6 @@ const invite = selected.whatsappInvite;
             ? <a class="btn sel-vip" href={invite} target="_blank" rel="noopener"><span class="sel-vip-t"><svg class="wa" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.1 7.9c.3-.4.8-.4 1.1-.1l1 1.1c.3.3.3.7.1 1l-.5.6c.5 1.1 1.4 2 2.5 2.5l.6-.5c.3-.2.7-.2 1 .1l1.1 1c.3.3.3.8-.1 1.1-.8.7-2 .8-3 .3a8.4 8.4 0 0 1-3.9-3.9c-.5-1-.4-2.2.1-3.2Z" fill="currentColor"/></svg>Entrar no grupo VIP</span></a>
             : <span class="btn" aria-disabled="true">Convite em breve</span>}
         </div>
-        <p class="label mute" data-reveal style="--d:3">Grupo no WhatsApp</p>
       </div>
 
       <div class="ph bw zoom sel-b" data-reveal="img" style="--d:1"><Image src={p2} alt="Estante de Be@rbricks e araras de roupa em uma loja" widths={[400, 700]} sizes="(max-width: 760px) 50vw, 25vw" /></div>
@@ -56,7 +55,6 @@ const invite = selected.whatsappInvite;
   .sel-vip::after { animation: sel-pulse 1.8s ease-in-out infinite; }
   @keyframes sel-pulse { 50% { opacity: .25; } }
   @media (prefers-reduced-motion: reduce) { .sel-vip::after { animation: none; } }
-  @media (hover: none) { .sel-tx .label.mute { display: none; } }
   @media (max-width: 760px) {
     .sel-tx { grid-column: 1 / -1; grid-row: 1; margin-bottom: 24px; }
     .sel-a { grid-column: 1 / -1; grid-row: 2; aspect-ratio: 4 / 5; }

@@ -51,12 +51,12 @@ function colorize() {
     }
     return;
   }
-  for (const { items } of colorRows) {
-    // desktop: cada foto só colore quando está inteira na tela; o CSS escalona a ordem (1, 2, 3, 4)
-    items.forEach((el) => {
-      const r = el.getBoundingClientRect();
-      el.classList.toggle('c', reduce ? true : r.top >= 0 && r.bottom <= vh);
-    });
+  for (const { row, items } of colorRows) {
+    // desktop: nada colore até a fileira estar inteira na tela; a partir daí a 1ª colore
+    // e cada pedaço de scroll (10% da altura da tela) colore a próxima, em ordem
+    const r = row.getBoundingClientRect();
+    const n = r.bottom <= vh ? 1 + Math.floor((vh - r.bottom) / (vh * 0.1)) : 0;
+    items.forEach((el, i) => el.classList.toggle('c', reduce ? true : i < n));
   }
 }
 

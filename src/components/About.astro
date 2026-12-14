@@ -67,11 +67,6 @@ const objects = [
   /* preto e branco; ganham cor uma por uma conforme a rolagem */
   .objects-row :global(img) { filter: grayscale(1); transition: filter .7s cubic-bezier(.4,0,.2,1), transform 1.2s cubic-bezier(.2,.7,.2,1); }
   .objects-row :global(.c img) { filter: grayscale(0); }
-  @media (min-width: 761px) {
-    .objects-row > :global(.c:nth-child(2) img) { transition: filter .7s cubic-bezier(.4,0,.2,1) .25s, transform 1.2s cubic-bezier(.2,.7,.2,1); }
-    .objects-row > :global(.c:nth-child(3) img) { transition: filter .7s cubic-bezier(.4,0,.2,1) .5s, transform 1.2s cubic-bezier(.2,.7,.2,1); }
-    .objects-row > :global(.c:nth-child(4) img) { transition: filter .7s cubic-bezier(.4,0,.2,1) .75s, transform 1.2s cubic-bezier(.2,.7,.2,1); }
-  }
   @media (max-width: 760px) {
     .about-title, .about-portrait, .about-text { grid-column: 1 / -1; grid-row: auto; }
     .about-title { margin: 0 0 8px; }
