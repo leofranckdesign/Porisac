@@ -1,6 +1,6 @@
-# ISACTORRES
+# PORISACTORRES
 
-Site pessoal de Isac Torres. Astro + TypeScript, estático, pensado para hospedar na Vercel.
+Site pessoal de Isac Torres (porisac.com.br). Astro + TypeScript, estático, hospedado na Netlify: cada push na branch `main` publica o site (configuração em `netlify.toml`).
 
 ## Rodar
 
