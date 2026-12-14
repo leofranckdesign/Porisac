@@ -4,3 +4,10 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# endereço provisório da Netlify leva sempre ao domínio oficial
+[[redirects]]
+  from = "https://isactorres.netlify.app/*"
+  to = "https://porisac.com.br/:splat"
+  status = 301
+  force = true
